@@ -1,0 +1,11 @@
+# Optional: a ready MySQL for the app (matches the default root/root credentials).
+services:
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bill_splitter
+    ports: ["3306:3306"]
+    volumes: ["flatsplit-data:/var/lib/mysql"]
+volumes:
+  flatsplit-data:

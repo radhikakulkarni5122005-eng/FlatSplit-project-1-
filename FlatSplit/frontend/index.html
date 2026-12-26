@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FlatSplit – Utility bill splitter for flatmates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="logo">₹</span>
+      <div><h1>FlatSplit</h1><p>Utility bills, split fairly</p></div>
+    </div>
+    <button id="resetBtn" class="btn ghost" type="button" title="Deletes all bills and payments. Flatmates are kept.">Reset total to ₹0</button>
+  </header>
+
+  <main>
+    <section class="stats" id="stats" aria-label="Summary"></section>
+
+    <section class="card search-card">
+      <h2>Search a flatmate</h2>
+      <input id="search" type="search" placeholder="Search a flatmate, e.g. Isha" autocomplete="off" aria-label="Search a flatmate">
+      <div id="searchResults"></div>
+    </section>
+
+    <div class="grid">
+      <div class="col">
+        <section class="card">
+          <h2>Who owes what</h2>
+          <div id="balances"></div>
+        </section>
+
+        <section class="card">
+          <h2>Settle up</h2>
+          <p class="hint">The fewest payments that clear every balance.</p>
+          <div id="plan"></div>
+        </section>
+
+        <section class="card">
+          <h2>Payments made</h2>
+          <div id="payments"></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card">
+          <h2 id="formTitle">Add a bill</h2>
+          <form id="billForm" autocomplete="off">
+            <div class="row">
+              <label class="field grow2">Title
+                <input id="title" maxlength="100" placeholder="e.g. BESCOM electricity" required>
+              </label>
+              <label class="field">Category
+                <select id="category">
+                  <option>RENT</option><option>ELECTRICITY</option><option>WATER</option><option>GAS</option>
+                  <option>INTERNET</option><option>GROCERIES</option><option>OTHER</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <label class="field">Amount (₹)
+                <input id="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 250 or 2,50,190" required>
+                <span class="echo" id="amountEcho"></span>
+              </label>
+              <label class="field">Date
+                <input id="date" type="date">
+              </label>
+              <label class="field">Paid by
+                <select id="payer"></select>
+              </label>
+            </div>
+
+            <div class="field">
+              <span class="lbl">Split</span>
+              <div class="seg" role="radiogroup" aria-label="Split type">
+                <label><input type="radio" name="mode" value="EQUAL" checked><span>Equally</span></label>
+                <label><input type="radio" name="mode" value="WEIGHTED"><span>By weight</span></label>
+              </div>
+              <p class="hint" id="modeHint">Tick who shares this bill.</p>
+            </div>
+
+            <div id="splitPeople" class="people-pick"></div>
+            <div id="preview" class="preview" aria-live="polite"></div>
+            <p id="formError" class="error" role="alert"></p>
+            <button class="btn primary" type="submit" id="saveBill">Add bill</button>
+            <button class="btn cancel" type="button" id="cancelEdit" hidden>Cancel edit</button>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Bills</h2>
+          <div id="bills"></div>
+        </section>
+
+        <section class="card">
+          <h2>Flatmates</h2>
+          <div id="people"></div>
+          <form id="personForm" class="row add-person" autocomplete="off">
+            <input id="pName" maxlength="60" placeholder="Name" required aria-label="Name">
+            <input id="pEmail" type="email" maxlength="120" placeholder="Email" required aria-label="Email">
+            <button class="btn" type="submit">Add</button>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
