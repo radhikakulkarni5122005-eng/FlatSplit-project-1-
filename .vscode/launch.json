@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "FlatSplit (web app)",
+      "request": "launch",
+      "mainClass": "com.billsplitter.web.WebApp",
+      "cwd": "${workspaceFolder}",
+      "classPaths": ["$Auto", "${workspaceFolder}/resources"],
+      "vmArgs": "-Dstdout.encoding=UTF-8",
+      "env": { "DB_USER": "root", "DB_PASS": "root", "PORT": "8080" },
+      "console": "integratedTerminal"
+    },
+    {
+      "type": "java",
+      "name": "FlatSplit (terminal menu)",
+      "request": "launch",
+      "mainClass": "com.billsplitter.Main",
+      "cwd": "${workspaceFolder}",
+      "classPaths": ["$Auto", "${workspaceFolder}/resources"],
+      "vmArgs": "-Dstdout.encoding=UTF-8",
+      "env": { "DB_USER": "root", "DB_PASS": "root" },
+      "console": "integratedTerminal"
+    }
+  ]
+}
